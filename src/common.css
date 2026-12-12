@@ -74,6 +74,17 @@ b, strong { font-weight: 600; }
   color: var(--selection-fg);
 }
 
+/* Menus on the popover surface (slash and mention suggestions, pickers):
+   --state-active is tuned for the sidebar and disappears on --popover, so each
+   palette sets --menu-active and --menu-hover, and the selected row also gets
+   an accent bar so the choice does not depend on the fill alone. */
+.bg-popover {
+  --state-active: var(--menu-active);
+  --state-hover: var(--menu-hover);
+}
+.bg-popover .bg-state-active { box-shadow: inset 2px 0 0 var(--primary); }
+.bg-popover .bg-state-active .text-subtle-foreground { color: var(--muted-foreground); }
+
 /* Chat prose: code is Light like the text; headings stay 600. */
 .leading-relaxed.break-words :is(h1, h2, h3, h4, h5, h6) { font-weight: 600; }
 .leading-relaxed.break-words > p { margin-bottom: 0.75rem; }      /* half a line between paragraphs */
