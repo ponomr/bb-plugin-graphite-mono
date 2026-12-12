@@ -124,6 +124,17 @@ b, strong { font-weight: 600; }
   color: var(--selection-fg);
 }
 
+/* Menus on the popover surface (slash and mention suggestions, pickers):
+   --state-active is tuned for the sidebar and disappears on --popover, so each
+   palette sets --menu-active and --menu-hover, and the selected row also gets
+   an accent bar so the choice does not depend on the fill alone. */
+.bg-popover {
+  --state-active: var(--menu-active);
+  --state-hover: var(--menu-hover);
+}
+.bg-popover .bg-state-active { box-shadow: inset 2px 0 0 var(--primary); }
+.bg-popover .bg-state-active .text-subtle-foreground { color: var(--muted-foreground); }
+
 /* Chat prose: code is Light like the text; headings stay 600. */
 .leading-relaxed.break-words :is(h1, h2, h3, h4, h5, h6) { font-weight: 600; }
 .leading-relaxed.break-words > p { margin-bottom: 0.75rem; }      /* half a line between paragraphs */
@@ -281,6 +292,8 @@ form[data-promptbox] .ProseMirror p.is-editor-empty:first-child::before {
   --sidebar-accent: #e6e6e6;
   --state-active: #e4e4e4;            /* selected row: solid fill */
   --state-hover: #ebebeb;
+  --menu-active: #dcdcdc;             /* selected row in menus, on --popover */
+  --menu-hover: #ebebeb;
   --input: #c9c9c9;
 
   --muted-foreground: #555555;
@@ -326,6 +339,8 @@ form[data-promptbox] .ProseMirror p.is-editor-empty:first-child::before {
   --sidebar-accent: #272727;   /* hovered / selected sidebar row */
   --state-active: #272727;            /* selected row: #272727 on #151515 */
   --state-hover: #1e1e1e;             /* hover stays quieter than selection */
+  --menu-active: #3a3a3a;             /* selected row in menus: 1.5:1 on --popover */
+  --menu-hover: #272727;
   --sidebar-border: #2a2a2a;
   --surface-selected: #272727;
   --surface-selected-border: transparent;

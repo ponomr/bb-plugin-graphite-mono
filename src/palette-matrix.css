@@ -20,6 +20,8 @@
   --sidebar-accent: #dce9df;
   --state-active: #d9e8dc;            /* selected row: solid fill */
   --state-hover: #e5f0e8;
+  --menu-active: #c9e2cf;             /* selected row in menus, on --popover */
+  --menu-hover: #e5f0e8;
   --input: #a9c4b0;
 
   --muted-foreground: #3d5c46;
@@ -67,6 +69,8 @@
   --sidebar-accent: #161f17;   /* hovered / selected sidebar row */
   --state-active: #161f17;            /* selected row: #161f17 on #080c09 */
   --state-hover: #0f1610;             /* hover stays quieter than selection */
+  --menu-active: #234a2e;             /* selected row in menus: 1.7:1 on --popover */
+  --menu-hover: #1b2b20;
   --sidebar-border: #121a13;
   --surface-selected: #161f17;
   --surface-selected-border: transparent;
