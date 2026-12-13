@@ -55,3 +55,4 @@ The SDK dependency on cross-spawn has an npm audit finding. Dependency upgrades 
 |---|---:|---:|---:|---:|---|
 | 2f1a96f | 0 | 393 | 0 | 0 | Reference |
 | Read font subsets as base64 | 1 | 393 | 0 | 0 | Identical |
+| Set failure status without counting stale themes | 2 | 393 | 0 | 0 | Identical |
