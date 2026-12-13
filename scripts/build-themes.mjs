@@ -16,7 +16,7 @@ const common = readFileSync(join(root, "src/common.css"), "utf8");
 // style and subset, inlined as base64 so the theme makes no network requests.
 const manifest = JSON.parse(readFileSync(join(root, "fonts/manifest.json"), "utf8"));
 const fontFaces = manifest.map((f) => {
-  const data = readFileSync(join(root, "fonts", f.file)).toString("base64");
+  const data = readFileSync(join(root, "fonts", f.file), "base64");
   return [
     "@font-face {",
     '  font-family: "JetBrains Mono";',
