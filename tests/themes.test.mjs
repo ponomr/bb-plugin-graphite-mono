@@ -61,3 +61,12 @@ describe("isolated theme builds", () => {
     }
   });
 });
+
+test("each public theme retains its own palette after the shared rules", () => {
+  const common = readFileSync(join(root, "src/common.css"), "utf8").trimEnd();
+  for (const [id, palette] of [["graphite-mono", "graphite"], ["matrix", "matrix"]]) {
+    const { css } = themes.find(theme => theme.id === id);
+    const colors = readFileSync(join(root, "src", "palette-" + palette + ".css"), "utf8").trimEnd();
+    assert.ok(readFileSync(join(root, css), "utf8").endsWith(common + "\n\n" + colors + "\n"));
+  }
+});

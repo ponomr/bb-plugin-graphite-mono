@@ -58,3 +58,4 @@ The SDK dependency on cross-spawn has an npm audit finding. Dependency upgrades 
 | Set failure status without counting stale themes | 2 | 393 | 0 | 0 | Identical |
 | Use one theme path for writes and diagnostics | 3 | 393 | 0 | 0 | Identical |
 | Parse the shared import once per build | 4 | 393 | 0 | 0 | Identical |
+| Assemble common CSS once for both palettes | 5 | 393 | 0 | 0 | Identical |
