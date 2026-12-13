@@ -48,4 +48,16 @@ describe("isolated theme builds", () => {
     const paths = run.stdout.trim().split("\n").map(line => line.split(" ")[1]);
     assert.deepEqual(paths, themes.map(({ css }) => css.slice(2)));
   });
+
+  test("a leading import precedes both generated headers", () => {
+    const first = '@import "test.css";\n';
+    writeFileSync(join(cwd, "src/common.css"), first + "body {}\n");
+    const run = spawnSync(process.execPath, [builder], { cwd, encoding: "utf8" });
+    assert.equal(run.status, 0, run.stderr);
+    for (const { css } of themes) {
+      const text = readFileSync(join(cwd, css), "utf8");
+      assert.ok(text.startsWith(first + "/* Generated"));
+      assert.equal(text.split(first).length, 2);
+    }
+  });
 });

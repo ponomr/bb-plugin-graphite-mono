@@ -57,3 +57,4 @@ The SDK dependency on cross-spawn has an npm audit finding. Dependency upgrades 
 | Read font subsets as base64 | 1 | 393 | 0 | 0 | Identical |
 | Set failure status without counting stale themes | 2 | 393 | 0 | 0 | Identical |
 | Use one theme path for writes and diagnostics | 3 | 393 | 0 | 0 | Identical |
+| Parse the shared import once per build | 4 | 393 | 0 | 0 | Identical |
