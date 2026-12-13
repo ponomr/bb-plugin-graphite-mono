@@ -41,4 +41,11 @@ describe("isolated theme builds", () => {
     assert.equal(run.stdout, "");
     assert.deepEqual(readdirSync(join(cwd, "themes")), []);
   });
+
+  test("generated file paths in the build log agree with the plugin manifest", () => {
+    const run = spawnSync(process.execPath, [builder], { cwd, encoding: "utf8" });
+    assert.equal(run.status, 0, run.stderr);
+    const paths = run.stdout.trim().split("\n").map(line => line.split(" ")[1]);
+    assert.deepEqual(paths, themes.map(({ css }) => css.slice(2)));
+  });
 });

@@ -36,16 +36,17 @@ for (const { id, palette } of themes) {
   const lines = common.trimEnd().split("\n");
   const head = lines[0].startsWith("@import") ? [lines.shift()] : [];
   const css = [...head, header, fontFaces, "", ...lines].join("\n") + `\n\n${colors.trimEnd()}\n`;
-  const target = join(root, "themes", `${id}.css`);
+  const relative = `themes/${id}.css`;
+  const target = join(root, relative);
   if (check) {
     let current = "";
     try { current = readFileSync(target, "utf8"); } catch {}
     if (current !== css) {
-      console.error(`stale: themes/${id}.css`);
+      console.error(`stale: ${relative}`);
       process.exitCode = 1;
     }
   } else {
     writeFileSync(target, css);
-    console.log(`wrote themes/${id}.css (${css.length} bytes)`);
+    console.log(`wrote ${relative} (${css.length} bytes)`);
   }
 }
