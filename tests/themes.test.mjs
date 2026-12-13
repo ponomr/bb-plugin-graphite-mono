@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import test from "node:test";
+import test, { beforeEach, describe } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -21,4 +21,24 @@ test("both themes embed each font subset in manifest order", () => {
       assert.deepEqual(Buffer.from(data, "base64"), readFileSync(join(root, "fonts", fonts[i].file)));
     });
   }
+});
+
+describe("isolated theme builds", () => {
+  let cwd;
+  beforeEach((t) => {
+    cwd = mkdtempSync(join(tmpdir(), "graphite-"));
+    t.after(() => rmSync(cwd, { recursive: true, force: true }));
+    mkdirSync(join(cwd, "themes"));
+    for (const path of ["src", "fonts", "scripts"]) {
+      cpSync(join(root, path), join(cwd, path), { recursive: true });
+    }
+  });
+
+  test("check reports all missing targets without writing them", () => {
+    const run = spawnSync(process.execPath, [builder, "--check"], { cwd, encoding: "utf8" });
+    assert.equal(run.status, 1);
+    assert.equal(run.stderr, "stale: themes/graphite-mono.css\nstale: themes/graphite-mono-matrix.css\n");
+    assert.equal(run.stdout, "");
+    assert.deepEqual(readdirSync(join(cwd, "themes")), []);
+  });
 });

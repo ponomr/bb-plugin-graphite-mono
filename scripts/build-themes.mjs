@@ -29,7 +29,6 @@ const fontFaces = manifest.map((f) => {
   ].join("\n");
 }).join("\n");
 
-let stale = 0;
 for (const { id, palette } of themes) {
   const colors = readFileSync(join(root, "src", palette), "utf8");
   const header = `/* Generated from src/common.css and src/${palette} by scripts/build-themes.mjs; edit the sources. */`;
@@ -41,10 +40,12 @@ for (const { id, palette } of themes) {
   if (check) {
     let current = "";
     try { current = readFileSync(target, "utf8"); } catch {}
-    if (current !== css) { console.error(`stale: themes/${id}.css`); stale++; }
+    if (current !== css) {
+      console.error(`stale: themes/${id}.css`);
+      process.exitCode = 1;
+    }
   } else {
     writeFileSync(target, css);
     console.log(`wrote themes/${id}.css (${css.length} bytes)`);
   }
 }
-if (stale) process.exit(1);
