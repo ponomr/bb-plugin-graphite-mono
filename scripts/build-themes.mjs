@@ -29,12 +29,13 @@ const fontFaces = manifest.map((f) => {
   ].join("\n");
 }).join("\n");
 
+// An @import must stay the first statement, so the header goes after it.
+const lines = common.trimEnd().split("\n");
+const head = lines[0].startsWith("@import") ? [lines.shift()] : [];
+
 for (const { id, palette } of themes) {
   const colors = readFileSync(join(root, "src", palette), "utf8");
   const header = `/* Generated from src/common.css and src/${palette} by scripts/build-themes.mjs; edit the sources. */`;
-  // An @import must stay the first statement, so the header goes after it.
-  const lines = common.trimEnd().split("\n");
-  const head = lines[0].startsWith("@import") ? [lines.shift()] : [];
   const css = [...head, header, fontFaces, "", ...lines].join("\n") + `\n\n${colors.trimEnd()}\n`;
   const relative = `themes/${id}.css`;
   const target = join(root, relative);
