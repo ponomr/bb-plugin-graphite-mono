@@ -31,7 +31,11 @@ embeds the fonts from `fonts/` and writes `themes/graphite-mono.css` and
 - Check: `npm ci && npm run check:themes && npm run typecheck && npm run build`.
 - Live test from the checkout: `bb plugin install "$PWD"`, then
   `bb theme set plugin:graphite-mono:graphite-mono` or
-  `bb theme set plugin:graphite-mono:matrix`.
+  `bb theme set plugin:graphite-mono:matrix`. Where `bb plugin list` shows a
+  `git:` source (clovis), bb refuses the install until
+  `bb plugin remove graphite-mono`. The plugin has no settings to lose; afterwards
+  remove the checkout install, put the `git:` source back (Verification) and check
+  the selected theme.
 
 ## Repository and release contract
 
@@ -43,6 +47,8 @@ embeds the fonts from `fonts/` and writes `themes/graphite-mono.css` and
   get-bb/marketplace) tracks the git source with range `^0.1.0`, so a `0.1.x`
   tag reaches users without a marketplace PR. A marketplace PR is needed for a
   `0.2.0` range change or new screenshots, description or icon.
-- Verification: `bb plugin install "git:https://github.com/ponomr/bb-plugin-graphite-mono.git@^0.1.0" --yes`,
+- Verification: `bb plugin update graphite-mono` where it is installed from `git:`, else
+  `bb plugin install "git:https://github.com/ponomr/bb-plugin-graphite-mono.git@^0.1.0" --yes`;
   then `bb plugin source graphite-mono` must show the new tag.
-- Recovery: reinstall the previous tag with `@X.Y.Z`; no persistent data.
+- Recovery: `bb plugin remove graphite-mono`, then install the previous tag with
+  `@X.Y.Z`; no persistent data.
