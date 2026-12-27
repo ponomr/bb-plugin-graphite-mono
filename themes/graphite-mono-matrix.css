@@ -391,3 +391,14 @@ form[data-promptbox] .ProseMirror p.is-editor-empty:first-child::before {
   --send-bg: var(--ink);
   --send-fg: var(--canvas);
 }
+
+/* bb 0.52 clips the first and last reasoning choices in its 20rem picker. */
+.max-w-80:has([aria-label="Reasoning"]) {
+  width: min(30rem, 100vw - 1rem) !important;
+  max-width: min(30rem, 100vw - 1rem) !important;
+  min-width: 0 !important;
+}
+
+[aria-label="Reasoning"].flex {
+  flex-wrap: wrap !important;
+}
